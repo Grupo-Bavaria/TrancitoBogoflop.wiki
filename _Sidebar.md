@@ -21,4 +21,4 @@ Desarrollador para el análisis correcto de datos, y análisis de la base de pre
 ### Laura Aponte (Product Owner)
 Organizador del producto gestionado
 
-<img width="150" height="160" alt="WhatsApp Image 2026-04-22 at 6 31 44 PM" src="https://github.com/user-attachments/assets/4afdc8f7-954b-433b-9441-11299c74219a" />
+<img width="120" height="180" alt="WhatsApp Image 2026-04-22 at 6 31 44 PM" src="https://github.com/user-attachments/assets/4afdc8f7-954b-433b-9441-11299c74219a" />
