@@ -10,7 +10,7 @@ Desarrollador para la visualizacion de los datos
 
 ### Angel Garcia (Developer)
 Desarrollador para el análisis correcto de datos, y análisis de la base de precipitaciones
-             <img width="120" height="160" alt="angel movil" src="https://github.com/user-attachments/assets/aa176dd8-551c-4b3c-8f7b-f3b86fa368ec" />
+<img width="120" height="160" alt="angel movil" src="https://github.com/user-attachments/assets/aa176dd8-551c-4b3c-8f7b-f3b86fa368ec" />
 
 
 
