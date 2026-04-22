@@ -6,8 +6,6 @@ Lider del equipo, Limpieza y análisis de la base de mortalidad
 <img width="120" height="160" alt="WhatsApp Image 2026-04-22 at 6 27 57 PM" src="https://github.com/user-attachments/assets/3285b114-bd10-47f4-86ff-48f134c603b9" />
 
 
-
-
 ### Nicolas Perdigon (Developer)
 Desarrollador para la visualizacion de los datos
 
@@ -17,7 +15,7 @@ Desarrollador para la visualizacion de los datos
 ### Angel Garcia (Developer)
 Desarrollador para el análisis correcto de datos, y análisis de la base de precipitaciones
 
-<img width="120" height="160" alt="angel movil" src="https://github.com/user-attachments/assets/aa176dd8-551c-4b3c-8f7b-f3b86fa368ec" />
+<img width="120" height="180" alt="angel movil" src="https://github.com/user-attachments/assets/aa176dd8-551c-4b3c-8f7b-f3b86fa368ec" />
 
 
 ### Laura Aponte (Product Owner)
