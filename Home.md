@@ -38,7 +38,7 @@ momento del día.
 4. **Análisis de correlación** — precipitación vs. muertes por mes
 5. **Visualización** — tendencias, distribución territorial y análisis por temporada de lluvias
 
-> Para el detalle completo ver las páginas [[Fuentes de Datos](https://claude.ai/chat/Fuentes-de-Datos)](Fuentes-de-Datos) y [[Metodología](https://claude.ai/chat/Metodologia)](Metodologia).
+> Para el detalle completo ver las páginas [[Fuentes de Datos](https://github.com/Grupo-Bavaria/TrancitoBogoflop/wiki/Fuentes-de-Datos)](Fuentes-de-Datos) y [[Metodología](https://github.com/Grupo-Bavaria/TrancitoBogoflop/wiki/Metodolog%C3%ADa)](Metodologia).
 
 ---
 
