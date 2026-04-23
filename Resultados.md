@@ -93,3 +93,11 @@ El análisis de regresión lineal entre precipitación promedio mensual y total 
 - Analizar el efecto de feriados y fines de semana como variable moderadora
 - Cruzar datos a nivel de localidad con estaciones IDEAM más cercanas (no solo promedio ciudad)
 - Ampliar el período a 2015–2025 una vez se resuelvan las inconsistencias de años específicos
+
+---
+
+## Navegación de la wiki
+
+- [Bitácora procesos de exploración](https://github.com/Grupo-Bavaria/TrancitoBogoflop/wiki/Bit%C3%A1cora---procesos-de-exploraci%C3%B3n)
+- [Fuentes de Datos](https://github.com/Grupo-Bavaria/TrancitoBogoflop/wiki/Fuentes-de-Datos)
+- [Metodología](https://github.com/Grupo-Bavaria/TrancitoBogoflop/wiki/Metodolog%C3%ADa)
