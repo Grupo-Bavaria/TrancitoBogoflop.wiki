@@ -98,6 +98,7 @@ El análisis de regresión lineal entre precipitación promedio mensual y total 
 
 ## Navegación de la wiki
 
+- [Home](https://github.com/Grupo-Bavaria/TrancitoBogoflop/wiki)
 - [Bitácora procesos de exploración](https://github.com/Grupo-Bavaria/TrancitoBogoflop/wiki/Bit%C3%A1cora---procesos-de-exploraci%C3%B3n)
 - [Fuentes de Datos](https://github.com/Grupo-Bavaria/TrancitoBogoflop/wiki/Fuentes-de-Datos)
 - [Metodología](https://github.com/Grupo-Bavaria/TrancitoBogoflop/wiki/Metodolog%C3%ADa)
