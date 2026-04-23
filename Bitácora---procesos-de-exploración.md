@@ -25,3 +25,11 @@ En octubre parece que las lluvias incrementan por el segundo periodo de invierno
 
 ## Conclusiones
 Nos dimos cuenta de que al final ese "hallazgo" no era del todo cierto y la granularidad de los datos ocasionaron una confusión donde creímos que efectivamente la mortalidad vial se debe a mas factores como lo son saltarse señales de transito y la alta velocidad; sin embargo, no fue en vano dicho acontecimiento, pues entendemos que la lluvia no es un caso aislado que implique mortalidad en la vía, pese a que si tenga que ver un poco y las gráficas muestren que en algunos casos cuando la lluvia incrementa, los accidentes y la mortalidad también.
+
+---
+
+## Navegación de la wiki
+
+- [Fuentes de Datos](https://github.com/Grupo-Bavaria/TrancitoBogoflop/wiki/Fuentes-de-Datos)
+- [Metodología](https://github.com/Grupo-Bavaria/TrancitoBogoflop/wiki/Metodolog%C3%ADa)
+- [Resultados](https://github.com/Grupo-Bavaria/TrancitoBogoflop/wiki/Resultados)
