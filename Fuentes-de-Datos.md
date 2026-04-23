@@ -10,21 +10,21 @@
 **Separador:** `;` · **Encoding:** `latin-1`
 **Período disponible en el dataset:** 2015–2025
 **Período usado en el análisis:** 2017–2022 (excluyendo 2019)
-**Total de registros analizados:** 12.386 filas · 12.400 víctimas fatales
+**Total de víctimas fatales analizadas:** 5.248
  
 ### Columnas del dataset
  
 | Columna | Descripción | Ejemplo |
-|---------|-------------|---------|
+| --- | --- | --- |
 | `CODIGO_LOCALIDAD` | Código numérico de la localidad | `3` |
 | `ANO` | Año del hecho | `2017` |
 | `casos` | Número de víctimas fatales en el registro | `1` |
 | `Sexo` | Sexo de la víctima | `Hombre` |
-| `MES_DEL_HECHO` | Mes en texto (minúsculas) | `octubre` |
+| `MES_DEL_HECHO` | Mes en texto (minúsculas) | `diciembre` |
 | `DIA_DEL_HECHO` | Día de la semana | `domingo` |
 | `RANGO_DE_HORA_DEL_HECHO_XXX3_HORAS_` | Franja horaria de 3h | `18:00 a 20:59` |
 | `CLASE_O_TIPO_DE_ACCIDENTE_DE_TRANSPORTE` | Tipo de accidente | `Choque con otro vehículo` |
-| `CIRCUNSTANCIA_DEL_HECHO_DETALLADA` | Causa detallada | `Embriaguez (Alcohólica y no alcohólica)` |
+| `CIRCUNSTANCIA_DEL_HECHO_DETALLADA` | Causa detallada | `Desobedecer señales de tránsito` |
 | `CONDICION_DE_LA_VICTIMA_AT_` | Actor vial (rol de la víctima) | `Conductor`, `Peatón`, `Pasajero` |
 | `MEDIO_DE_DESPLAZAMIENTO_O_TRANSPORTE` | Vehículo o medio | `Automóvil`, `Motocicleta` |
 | `OBJETO_DE_COLISION` | Con qué colisionó | `Camioneta`, `Objeto fijo` |
@@ -34,9 +34,10 @@
 | `PERTENENCIA_ETNICA` / `ANCESTRO_RACIAL` | Datos demográficos adicionales | — |
  
 ### Limitaciones conocidas
-- El campo `CIRCUNSTANCIA_DEL_HECHO_DETALLADA` contiene una categoría "Otras circunstancias no especificadas" que concentra una proporción alta de registros, lo que limita el análisis causal.
-- El campo `LOCALIDAD` incluye entradas como `"Bogotá"` y `"Sin información"` que fueron excluidas del análisis zonal.
-- El año 2019 fue excluido del análisis por inconsistencias identificadas en los datos de ese período.
+ 
+* El campo `CIRCUNSTANCIA_DEL_HECHO_DETALLADA` contiene una categoría "Otras circunstancias no especificadas" que concentra una proporción alta de registros, lo que limita el análisis causal.
+* El campo `LOCALIDAD` incluye entradas como `"Bogotá"` y `"Sin información"` que fueron excluidas del análisis zonal.
+* El año 2019 fue excluido del análisis por inconsistencias identificadas en los datos de ese período.
 ---
  
 ## Fuente 2 — Precipitación IDEAM
@@ -49,50 +50,44 @@
 ### Columnas del dataset original (API)
  
 | Columna | Descripción | Ejemplo |
-|---------|-------------|---------|
-| `codigoestacion` | ID de la estación meteorológica | `21205502` |
-| `nombreestacion` | Nombre de la estación | `MISIONES - AUT` |
-| `fechaobservacion` | Fecha y hora de la medición | `2019-01-16T21:15:00.000` |
-| `valorobservado` | Precipitación registrada (mm) | `0.80` |
-| `departamento` | Departamento de la estación | `BOGOTA D.C.` |
-| `municipio` | Municipio de la estación | `BOGOTA` |
-| `latitud` / `longitud` | Coordenadas geográficas | `4.54` / `-74.44` |
-| `descripcionsensor` | Tipo de sensor | `Precipitacion` |
-| `unidadmedida` | Unidad | `mm` |
+| --- | --- | --- |
+| `CodigoEstacion` | ID de la estación meteorológica | `21205710` |
+| `CodigoSensor` | Código del sensor | `240` |
+| `FechaObservacion` | Fecha y hora de la medición (~cada 10 min) | `2022 Dec 30 05:00:00 PM` |
+| `ValorObservado` | Precipitación registrada en el intervalo (mm) | `2,8` |
+| `NombreEstacion` | Nombre de la estación | `JARDIN BOTANICO - AUT` |
+| `Departamento` | Departamento de la estación | `BOGOTA` |
+| `Municipio` | Municipio de la estación | `BOGOTA, D.C` |
+| `Latitud` / `Longitud` | Coordenadas geográficas | `4,669` / `-74,102` |
+| `DescripcionSensor` | Tipo de sensor | `Precipitacion` |
+| `UnidadMedida` | Unidad | `mm` |
  
 ### Columnas del archivo procesado (`lluvia_mensual_bogota.csv`)
  
 | Columna | Descripción |
-|---------|-------------|
-| `mes_anio` | Fecha del mes (primer día) |
-| `precipitacion_mm` | Suma de mm registrados ese mes en Bogotá D.C. |
-| `num_registros` | Cantidad de mediciones en ese mes |
-| `anio` | Año extraído |
+| --- | --- |
+| `anio` | Año |
 | `mes` | Número de mes (1–12) |
+| `precipitacion_mm` | Precipitación mensual calculada (mm) |
  
-### Estrategia de descarga
+### Estrategia de descarga y agregación
  
-El dataset original tiene ~200 millones de filas a nivel nacional. Para evitar descargar todo el archivo, se usó la **API Socrata con agregación SoQL**, filtrando solo `BOGOTA D.C.` y agrupando por mes, resultando en ~60 filas (12 meses × 5 años analizados).
+El dataset original tiene ~200 millones de filas a nivel nacional, con lecturas cada ~10 minutos por estación. Para obtener datos mensuales de Bogotá se siguió este proceso:
  
-```python
-params = {
-    "$select": "date_trunc_ym(fechaobservacion) AS mes_anio, SUM(valorobservado) AS precipitacion_mm, COUNT(*) AS num_registros",
-    "$where": "departamento='BOGOTA D.C.' AND fechaobservacion >= '2017-01-01T00:00:00' AND fechaobservacion <= '2025-12-31T23:59:59'",
-    "$group": "date_trunc_ym(fechaobservacion)",
-    "$order": "date_trunc_ym(fechaobservacion)",
-    "$limit": 200
-}
-```
- 
+1. Descarga año por año vía **API Socrata**, filtrando `departamento='BOGOTA D.C.'`, con páginas de 25.000 filas y reintentos automáticos ante cortes de conexión.
+2. **Cada fila = mm caídos en ~10 minutos** (pluviómetro de cubeta basculante).
+3. **Paso 1 — lecturas → día por estación:** suma de todos los intervalos del día para cada estación.
+4. **Paso 2 — promedio entre estaciones por día:** evita inflar valores en días con más estaciones activas.
+5. **Paso 3 — suma de días → mes:** precipitación mensual representativa de Bogotá D.C.
 ### Limitaciones conocidas
-- Los datos están organizados por **estación meteorológica** (puntos geográficos), no por localidad. Se usó el promedio de todas las estaciones de Bogotá D.C. como valor representativo de la ciudad.
-- La distribución espacial de las estaciones no es uniforme en todas las localidades.
-
+ 
+* Los datos están organizados por **estación meteorológica** (puntos geográficos), no por localidad. Se promedian las estaciones activas de Bogotá D.C. como valor representativo de la ciudad.
+* La distribución espacial de las estaciones no es uniforme entre localidades.
 ---
-
+ 
 ## Navegación de la wiki
-
-- [Home](https://github.com/Grupo-Bavaria/TrancitoBogoflop/wiki)
-- [Bitácora procesos de exploración](https://github.com/Grupo-Bavaria/TrancitoBogoflop/wiki/Bit%C3%A1cora---procesos-de-exploraci%C3%B3n)
-- [Metodología](https://github.com/Grupo-Bavaria/TrancitoBogoflop/wiki/Metodolog%C3%ADa)
-- [Resultados](https://github.com/Grupo-Bavaria/TrancitoBogoflop/wiki/Resultados)
+ 
+* [Home](https://github.com/Grupo-Bavaria/TrancitoBogoflop/wiki)
+* [Bitácora procesos de exploración](https://github.com/Grupo-Bavaria/TrancitoBogoflop/wiki/Bit%C3%A1cora---procesos-de-exploraci%C3%B3n)
+* [Metodología](https://github.com/Grupo-Bavaria/TrancitoBogoflop/wiki/Metodolog%C3%ADa)
+* [Resultados](https://github.com/Grupo-Bavaria/TrancitoBogoflop/wiki/Resultados)
