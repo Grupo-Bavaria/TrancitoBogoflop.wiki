@@ -87,3 +87,11 @@ params = {
 ### Limitaciones conocidas
 - Los datos están organizados por **estación meteorológica** (puntos geográficos), no por localidad. Se usó el promedio de todas las estaciones de Bogotá D.C. como valor representativo de la ciudad.
 - La distribución espacial de las estaciones no es uniforme en todas las localidades.
+
+---
+
+## Navegación de la wiki
+
+- [Bitácora procesos de exploración](https://github.com/Grupo-Bavaria/TrancitoBogoflop/wiki/Bit%C3%A1cora---procesos-de-exploraci%C3%B3n)
+- [Metodología](https://github.com/Grupo-Bavaria/TrancitoBogoflop/wiki/Metodolog%C3%ADa)
+- [Resultados](https://github.com/Grupo-Bavaria/TrancitoBogoflop/wiki/Resultados)
