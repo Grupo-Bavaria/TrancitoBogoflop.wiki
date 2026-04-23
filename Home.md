@@ -50,6 +50,6 @@ momento del día.
 
 ## Navegación de la wiki
 
-- [[Fuentes de Datos](https://claude.ai/chat/Fuentes-de-Datos)](Fuentes-de-Datos)
+- [[Fuentes de Datos](https://github.com/Grupo-Bavaria/TrancitoBogoflop/wiki/Fuentes-de-Datos)](Fuentes-de-Datos)
 - [[Metodología](https://claude.ai/chat/Metodologia)](Metodologia)
 - [[Resultados](https://claude.ai/chat/Resultados)](Resultados)
