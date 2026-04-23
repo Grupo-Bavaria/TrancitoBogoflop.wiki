@@ -50,7 +50,7 @@ momento del día.
 
 ## Navegación de la wiki
 
-- [Bitácora procesos de exploración] (https://github.com/Grupo-Bavaria/TrancitoBogoflop/wiki/Bit%C3%A1cora---procesos-de-exploraci%C3%B3n)
+- [Bitácora procesos de exploración](https://github.com/Grupo-Bavaria/TrancitoBogoflop/wiki/Bit%C3%A1cora---procesos-de-exploraci%C3%B3n)
 - [Fuentes de Datos](https://github.com/Grupo-Bavaria/TrancitoBogoflop/wiki/Fuentes-de-Datos)
 - [Metodología](https://github.com/Grupo-Bavaria/TrancitoBogoflop/wiki/Metodolog%C3%ADa)
 - [Resultados](https://github.com/Grupo-Bavaria/TrancitoBogoflop/wiki/Resultados)
