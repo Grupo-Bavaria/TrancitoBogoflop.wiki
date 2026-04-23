@@ -142,3 +142,11 @@ Se aplicó **regresión lineal simple** (`scipy.stats.linregress`) sobre los 12 
 3. La categoría "Otras circunstancias no especificadas" en `CIRCUNSTANCIA_DEL_HECHO_DETALLADA` limita el análisis causal.
 4. La correlación es a nivel mensual agregado — no controla variables de confusión como volumen de tráfico, feriados u operativos policiales.
 5. Con solo 12 puntos (meses) en la regresión, el poder estadístico es limitado; los resultados son indicativos, no concluyentes.
+
+---
+
+## Navegación de la wiki
+
+- [Bitácora procesos de exploración](https://github.com/Grupo-Bavaria/TrancitoBogoflop/wiki/Bit%C3%A1cora---procesos-de-exploraci%C3%B3n)
+- [Fuentes de Datos](https://github.com/Grupo-Bavaria/TrancitoBogoflop/wiki/Fuentes-de-Datos)
+- [Resultados](https://github.com/Grupo-Bavaria/TrancitoBogoflop/wiki/Resultados)
