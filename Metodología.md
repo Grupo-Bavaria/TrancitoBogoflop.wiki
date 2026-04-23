@@ -147,6 +147,7 @@ Se aplicó **regresión lineal simple** (`scipy.stats.linregress`) sobre los 12 
 
 ## Navegación de la wiki
 
+- [Home](https://github.com/Grupo-Bavaria/TrancitoBogoflop/wiki)
 - [Bitácora procesos de exploración](https://github.com/Grupo-Bavaria/TrancitoBogoflop/wiki/Bit%C3%A1cora---procesos-de-exploraci%C3%B3n)
 - [Fuentes de Datos](https://github.com/Grupo-Bavaria/TrancitoBogoflop/wiki/Fuentes-de-Datos)
 - [Resultados](https://github.com/Grupo-Bavaria/TrancitoBogoflop/wiki/Resultados)
