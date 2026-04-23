@@ -21,7 +21,7 @@
 - Limpieza de `RANGO_DE_HORA_DEL_HECHO_XXX3_HORAS_`: remoción de paréntesis y estandarización de `"Sin información"` a `"No Disponible"`
 - Exclusión de localidades no georreferenciables: `"Bogotá"`, `"Sin información"`, `"SIN INFORMACION"` para el análisis zonal
 ### Precipitación (`lluvia_mensual_bogota.csv`)
-- Descarga ya agregada por mes/año desde la API (ver [Fuentes de Datos](Fuentes-de-Datos))
+- Descarga ya agregada por mes/año desde la API (ver [Fuentes de Datos](https://github.com/Grupo-Bavaria/TrancitoBogoflop/wiki/Fuentes-de-Datos))
 - Filtro por años: `anio >= 2017 AND anio <= 2022 AND anio != 2019`
 - Mapeo de número de mes a nombre: `{1: 'enero', 2: 'febrero', ..., 12: 'diciembre'}`
 ---
