@@ -51,5 +51,5 @@ momento del día.
 ## Navegación de la wiki
 
 - [[Fuentes de Datos](https://github.com/Grupo-Bavaria/TrancitoBogoflop/wiki/Fuentes-de-Datos)](Fuentes-de-Datos)
-- [[Metodología](https://claude.ai/chat/Metodologia)](Metodologia)
-- [[Resultados](https://claude.ai/chat/Resultados)](Resultados)
+- [[Metodología](https://github.com/Grupo-Bavaria/TrancitoBogoflop/wiki/Metodolog%C3%ADa)](Metodologia)
+- [[Resultados](https://github.com/Grupo-Bavaria/TrancitoBogoflop/wiki/Resultados)](Resultados)
