@@ -29,7 +29,7 @@ Nos dimos cuenta de que al final ese "hallazgo" no era del todo cierto y la gran
 ---
 
 ## Navegación de la wiki
-
+- [Home](https://github.com/Grupo-Bavaria/TrancitoBogoflop/wiki)
 - [Fuentes de Datos](https://github.com/Grupo-Bavaria/TrancitoBogoflop/wiki/Fuentes-de-Datos)
 - [Metodología](https://github.com/Grupo-Bavaria/TrancitoBogoflop/wiki/Metodolog%C3%ADa)
 - [Resultados](https://github.com/Grupo-Bavaria/TrancitoBogoflop/wiki/Resultados)
