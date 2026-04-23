@@ -1,145 +1,128 @@
-# Metodología
+# Resultados
+ 
+🔗 Dashboard interactivo: [datajampage.streamlit.app](https://datajampage.streamlit.app)
  
 ---
  
-## Delimitación del análisis
+## Métricas clave
  
-| Dimensión | Alcance |
+| Indicador | Valor |
 | --- | --- |
-| **Territorial** | Localidades de Bogotá D.C. con énfasis en las de mayor siniestralidad |
-| **Poblacional** | Víctimas fatales de accidentes de tránsito desagregadas por actor vial |
-| **Temporal** | 2017–2022, con agregación mensual. Se excluye 2019 por datos erróneos |
-| **Llave de cruce** | `año` + `mes` presente en ambas fuentes |
+| **Total muertes (2017–2022 sin 2019)** | 5.248 |
+| **Mes pico de mortalidad** | Diciembre |
+| **Correlación lluvia–mortalidad (r)** | -0.018 |
+| **Impacto del clima (R²)** | 0.0% |
  
 ---
  
-## Paso 1 — Limpieza de datos
+## Hallazgos principales
  
-### Mortalidad vial (`osb_evento_transporte.csv`)
+### 1. Relación clima — mortalidad
  
-* Filtro por años: `ANO >= 2017 AND ANO <= 2022 AND ANO != 2019`
-* Normalización de `MES_DEL_HECHO` a minúsculas sin espacios (`.str.lower().str.strip()`)
-* Limpieza de `RANGO_DE_HORA_DEL_HECHO_XXX3_HORAS_`: remoción de paréntesis y estandarización de `"Sin información"` a `"No Disponible"`
-* Exclusión de localidades no georreferenciables: `"Bogotá"`, `"Sin información"`, `"SIN INFORMACION"` para el análisis zonal
-### Precipitación (`lluvia_mensual_bogota.csv`)
+El análisis de regresión lineal entre precipitación promedio mensual y muertes mensuales muestra una **correlación de r = -0.018**, prácticamente nula e incluso ligeramente negativa. El coeficiente de determinación R² = 0.0% indica que **la lluvia no explica la varianza en la mortalidad vial** para el período analizado.
  
-* Descarga año por año desde la API IDEAM con reintentos automáticos (ver [Fuentes de Datos](https://github.com/Grupo-Bavaria/TrancitoBogoflop/wiki/Fuentes-de-Datos))
-* Filtro por años: `anio >= 2017 AND anio <= 2022 AND anio != 2019`
-* Agregación en 3 pasos: lecturas de 10 min → suma diaria por estación → promedio entre estaciones por día → suma mensual
-* Mapeo de número de mes a nombre: `{1: 'enero', 2: 'febrero', ..., 12: 'diciembre'}`
+La sincronía de tendencias normalizadas confirma visualmente que los picos de lluvia y los picos de mortalidad **no coinciden** a lo largo del año: diciembre, el mes con mayor mortalidad, tiene precipitación baja; mientras que los meses de mayor lluvia (abril–mayo, octubre–noviembre) no presentan los máximos de muertes.
+ 
+> **Conclusión:** la lluvia actúa como un factor contextual pero **no es el determinante principal** de la mortalidad vial en Bogotá. Las causas conductuales tienen mayor peso.
+ 
 ---
  
-## Paso 2 — Análisis exploratorio de mortalidad
+### 2. Distribución mensual de mortalidad
  
-Script: `tasa_mortalidad.py`
-Output: `dashboard_mortalidad.png`
+**Diciembre es el mes pico** de mortalidad vial. Enero es el mes con menos casos, coincidiendo con la menor precipitación del año.
  
-Se generaron 4 visualizaciones:
+---
  
-**1. Mortalidad total por mes (2017–2022)**
-Línea temporal agrupando `casos` por `MES_DEL_HECHO`. Diciembre es el mes pico con mayor acumulado.
+### 3. Perfil geográfico — Top 10 localidades críticas
  
-**2. Top 10 localidades con mayor mortalidad**
-Barras horizontales agrupando `casos` por `LOCALIDAD`, excluyendo valores no georeferenciados.
+| Pos. | Localidad | Observación |
+| --- | --- | --- |
+| 1 | **Kennedy** | Localidad con mayor siniestralidad — extensión territorial y alta densidad vial |
+| 2 | Engativá | |
+| 3 | Suba | |
+| 4 | Ciudad Bolívar | |
+| 5 | Fontibón | |
+| 6 | Usaquén | |
+| 7 | Puente Aranda | |
+| 8 | Bosa | |
+| 9 | Usme | |
+| 10 | Tunjuelito | |
  
-| Localidad | Casos |
-| --- | --- |
-| Kennedy | ~350 |
-| Engativá | ~230 |
-| Suba | ~195 |
-| Ciudad Bolívar | ~185 |
-| Fontibón | ~185 |
-| Usaquén | ~175 |
-| Puente Aranda | ~170 |
-| Bosa | ~140 |
-| Usme | ~120 |
-| Tunjuelito | ~115 |
+---
  
-**3. Distribución por actor vial**
-Gráfico de dona sobre `CONDICION_DE_LA_VICTIMA_AT_`.
+### 4. Actor vial involucrado
  
 | Actor vial | % |
 | --- | --- |
-| Conductor | 48.2% |
+| **Conductor** | **48.2%** |
 | Peatón | 41.8% |
 | Pasajero | 8.46% |
 | Sin información | ~1.5% |
  
-**4. Franjas horarias más peligrosas**
-Barras sobre `RANGO_DE_HORA_DEL_HECHO_XXX3_HORAS_`, excluyendo `"No Disponible"`.
+Conductores y peatones concentran el **90% de las víctimas fatales**.
  
-| Franja | Muertes aprox. |
+---
+ 
+### 5. Franjas horarias más peligrosas
+ 
+La franja **18:00 a 20:59** concentra el mayor número de muertes (~585), seguida de **06:00 a 08:59** (~515) y **21:00 a 23:59** (~510). La noche y las horas pico de movilidad son los momentos de mayor riesgo.
+ 
+| Franja horaria | Muertes aprox. |
 | --- | --- |
 | 18:00 a 20:59 | ~585 |
 | 06:00 a 08:59 | ~515 |
 | 21:00 a 23:59 | ~510 |
 | 15:00 a 17:59 | ~435 |
 | 12:00 a 14:59 | ~425 |
+| 03:00 a 05:59 | ~395 |
+| 09:00 a 11:59 | ~390 |
+| 00:00 a 02:59 | ~290 |
  
 ---
  
-## Paso 3 — Análisis de precipitación
+### 6. Causas más comunes
  
-Script: `datos_lluvia.py`
-Output: `dashboard_lluvia.png`
- 
-Se generaron 2 visualizaciones:
- 
-**1. Precipitación promedio por mes**
-Barras con el promedio mensual de `precipitacion_mm` para 2017–2022 (excluyendo 2019).
- 
-**2. Precipitación en octubre por año**
-Línea temporal de `precipitacion_mm` en octubre para cada año del período analizado.
- 
----
- 
-## Paso 4 — Correlación precipitación vs. mortalidad
- 
-Script: `correlacion_lluvia_muertes.py`
-Output: `correlacion_lluvia_muertes.png`
- 
-### Metodología de cruce
- 
-Ambas fuentes se agruparon por nombre de mes y se alinearon con el mismo orden calendario. El cruce produce 12 puntos de datos — uno por mes — con:
- 
-* `x`: precipitación promedio mensual (mm) de 2017–2022
-* `y`: total de muertes acumuladas por mes en el mismo período
-### Análisis estadístico
- 
-Se aplicó **regresión lineal simple** (`scipy.stats.linregress`) sobre los 12 pares:
- 
-* **r = -0.018** (correlación de Pearson): correlación negativa prácticamente nula
-* **R² = 0.0%**: la lluvia no explica la varianza en la mortalidad mensual
-* **p-value**: no significativo estadísticamente
-### Visualizaciones generadas
- 
-1. **Diagrama de dispersión con recta de regresión** — cada punto es un mes
-2. **Comparación de tendencias normalizadas** — lluvia y muertes en escala 0–1 para comparar patrones estacionales
----
- 
-## Archivos del repositorio
- 
-| Archivo | Descripción |
+| Causa | Posición |
 | --- | --- |
-| `osb_evento_transporte.csv` | Dataset original de mortalidad vial |
-| `lluvia_mensual_bogota.csv` | Precipitación mensual calculada vía API IDEAM |
-| `Informe_Final_Combinado.xlsx` | Tablas resumen (4 hojas: Mortalidad\_por\_Mes, Lluvia\_por\_Mes, Localidades, Actor\_Vial) |
-| `tasa_mortalidad.py` | Script análisis exploratorio de mortalidad |
-| `datos_lluvia.py` | Script descarga y agregación de lluvia |
-| `correlacion_lluvia_muertes.py` | Script correlación entre ambas fuentes |
-| `dashboard_mortalidad.png` | Output visual del análisis de mortalidad |
-| `dashboard_lluvia.png` | Output visual del análisis de lluvia |
-| `correlacion_lluvia_muertes.png` | Output visual de la correlación |
+| **Desobedecer señales de tránsito** | #1 |
+| Exceso de velocidad | #2 |
+| Embriaguez (alcohólica y no alcohólica) | #3 |
+| Malas condiciones de la vía | #4 |
+| Posibles fallas mecánicas | #5 |
+| Pasar en semáforo en rojo | #6 |
+| Contravía | #7 |
  
 ---
  
-## Limitaciones metodológicas
+### 7. Distribución por tipo de siniestro
  
-1. La lluvia se representa como promedio de estaciones en Bogotá D.C., no por localidad — introduce error espacial en el cruce territorial.
-2. La exclusión de 2019 reduce la serie temporal a 5 años.
-3. La categoría "Otras circunstancias no especificadas" en `CIRCUNSTANCIA_DEL_HECHO_DETALLADA` limita el análisis causal.
-4. La correlación es a nivel mensual agregado — no controla variables de confusión como volumen de tráfico, feriados u operativos policiales.
-5. Con solo 12 puntos (meses) en la regresión, el poder estadístico es limitado; los resultados son indicativos, no concluyentes.
+| Tipo | % |
+| --- | --- |
+| **Choque** | **46%** |
+| Atropello | 41.9% |
+| Volcamiento | 7.21% |
+| Caída del ocupante | 1.3% |
+| Sin información | 3.32% |
+| Caída del vehículo a un precipicio | 0.229% |
+ 
+---
+ 
+## Conclusiones
+ 
+1. **La lluvia no es el factor determinante** de la mortalidad vial en Bogotá: r = -0.018, R² = 0.0%. La hipótesis inicial no se confirma estadísticamente.
+2. **Las causas conductuales dominan**: desobedecer señales de tránsito y el exceso de velocidad explican la mayoría de los siniestros fatales.
+3. **Kennedy concentra el mayor riesgo territorial** y debería ser priorizada en intervenciones preventivas, junto con Engativá y Suba.
+4. **Conductores y peatones** representan el 90% de las víctimas — ambos perfiles requieren estrategias diferenciadas de prevención.
+5. **La franja 18:00–20:59** es la más peligrosa, seguida de las horas pico de la mañana — sugiere correlación con el volumen de tráfico más que con la oscuridad.
+6. **Choque y atropello** suman el 88% de los tipos de siniestro — dos mecanismos con causas y soluciones distintas.
+---
+ 
+## Limitaciones y trabajo futuro
+ 
+* Incorporar datos de volumen de tráfico por localidad para controlar por exposición
+* Analizar el efecto de feriados y fines de semana como variable moderadora
+* Cruzar precipitación a nivel de localidad con la estación IDEAM más cercana (no solo promedio ciudad)
+* Ampliar el período a 2015–2025 una vez se resuelvan las inconsistencias de años específicos
 ---
  
 ## Navegación de la wiki
@@ -147,4 +130,4 @@ Se aplicó **regresión lineal simple** (`scipy.stats.linregress`) sobre los 12 
 * [Home](https://github.com/Grupo-Bavaria/TrancitoBogoflop/wiki)
 * [Bitácora procesos de exploración](https://github.com/Grupo-Bavaria/TrancitoBogoflop/wiki/Bit%C3%A1cora---procesos-de-exploraci%C3%B3n)
 * [Fuentes de Datos](https://github.com/Grupo-Bavaria/TrancitoBogoflop/wiki/Fuentes-de-Datos)
-* [Resultados](https://github.com/Grupo-Bavaria/TrancitoBogoflop/wiki/Resultados)
+* [Metodología](https://github.com/Grupo-Bavaria/TrancitoBogoflop/wiki/Metodolog%C3%ADa)
